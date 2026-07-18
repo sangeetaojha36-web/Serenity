@@ -1,0 +1,4347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity — Mental Wellness Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+   SERENITY — PREMIUM DESIGN SYSTEM
+═══════════════════════════════════════════ */
+        :root {
+            --ink: #12102A;
+            --ink-mid: #2D2B4E;
+            --ink-soft: #6B698A;
+            --ink-muted: #A09EBA;
+            --lavender: #7C6FC4;
+            --lavender-glow: #9D93D8;
+            --lavender-pale: #EAE7F8;
+            --lavender-ultra: #F5F3FD;
+            --sage: #5C9E6E;
+            --sage-light: #A8CBAF;
+            --sage-pale: #EBF5EE;
+            --blush: #E8799A;
+            --blush-pale: #FDE8EF;
+            --gold: #F5C842;
+            --gold-dark: #C8982A;
+            --coral: #FF7A5C;
+            --sky: #5BA8D4;
+            --white: #FDFCFF;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --radius: 20px;
+            --radius-lg: 28px;
+            --radius-sm: 12px;
+            --shadow-sm: 0 2px 12px rgba(18, 16, 42, 0.06);
+            --shadow: 0 8px 32px rgba(18, 16, 42, 0.10);
+            --shadow-lg: 0 20px 60px rgba(18, 16, 42, 0.14);
+            --shadow-glow: 0 0 40px rgba(124, 111, 196, 0.25);
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-head: 'Nunito', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--white);
+            color: var(--ink);
+            overflow-x: hidden;
+            min-height: 100vh
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar {
+            width: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--lavender-pale);
+            border-radius: 5px
+        }
+
+        /* ══════════════════════════════
+   AUTH PAGES (Login / Signup)
+══════════════════════════════ */
+        .auth-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #12102A 0%, #1E1A3E 40%, #2A1F42 70%, #12102A 100%);
+            position: relative;
+            overflow: hidden;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-page.active {
+            display: flex
+        }
+
+        /* Animated background orbs */
+        .auth-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .auth-bg-orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(124, 111, 196, 0.35) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .auth-bg-orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(92, 158, 110, 0.25) 0%, transparent 70%);
+            bottom: -80px;
+            right: -80px;
+            animation: orbFloat 10s ease-in-out infinite reverse;
+        }
+
+        .auth-bg-orb:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(232, 121, 154, 0.2) 0%, transparent 70%);
+            top: 40%;
+            left: 60%;
+            animation: orbFloat 12s ease-in-out infinite 2s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            33% {
+                transform: translate(30px, -25px) scale(1.08)
+            }
+
+            66% {
+                transform: translate(-20px, 15px) scale(0.95)
+            }
+        }
+
+        /* Floating particles */
+        .auth-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            animation: particleDrift linear infinite;
+        }
+
+        @keyframes particleDrift {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            90% {
+                opacity: 0.5
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        /* Auth card */
+        .auth-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            padding: 48px 44px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: cardReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 32px;
+            justify-content: center;
+        }
+
+        .auth-logo-orb {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lavender), var(--lavender-glow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 0 20px rgba(124, 111, 196, 0.6);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(124, 111, 196, 0.6)
+            }
+
+            50% {
+                box-shadow: 0 0 35px rgba(124, 111, 196, 0.9)
+            }
+        }
+
+        .auth-title {
+            font-family: var(--font-head);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .auth-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 32px
+        }
+
+        .auth-field {
+            margin-bottom: 18px
+        }
+
+        .auth-field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .auth-input::placeholder {
+            color: rgba(255, 255, 255, 0.25)
+        }
+
+        .auth-input:focus {
+            border-color: var(--lavender-glow);
+            background: rgba(124, 111, 196, 0.12);
+            box-shadow: 0 0 0 4px rgba(124, 111, 196, 0.15);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--lavender), #6058B0);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(124, 111, 196, 0.4);
+        }
+
+        .auth-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(124, 111, 196, 0.55)
+        }
+
+        .auth-btn:hover::before {
+            opacity: 1
+        }
+
+        .auth-btn:active {
+            transform: translateY(0)
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 0.82rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-social-row {
+            display: flex;
+            gap: 10px
+        }
+
+        .auth-social-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: var(--font-body);
+        }
+
+        .auth-social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 24px;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.88rem;
+        }
+
+        .auth-switch a {
+            color: var(--lavender-glow);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none
+        }
+
+        .auth-switch a:hover {
+            color: #fff
+        }
+
+        .auth-error {
+            background: rgba(232, 121, 154, 0.15);
+            border: 1px solid rgba(232, 121, 154, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            color: #F5A0B8;
+            font-size: 0.84rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .auth-error.show {
+            display: block
+        }
+
+        /* Password strength */
+        .strength-bar-wrap {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px
+        }
+
+        .strength-bar {
+            flex: 1;
+            height: 3px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: background 0.3s
+        }
+
+        .strength-bar.weak {
+            background: var(--coral)
+        }
+
+        .strength-bar.fair {
+            background: var(--gold)
+        }
+
+        .strength-bar.strong {
+            background: var(--sage)
+        }
+
+        /* ══════════════════════════════
+   MAIN NAV
+══════════════════════════════ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 70px;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(253, 252, 255, 0.88);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(124, 111, 196, 0.1);
+            box-shadow: 0 4px 24px rgba(18, 16, 42, 0.06);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-head);
+            font-weight: 900;
+            font-size: 1.45rem;
+            color: var(--ink);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-logo-orb {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lavender), var(--lavender-glow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(124, 111, 196, 0.4);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-size: 0.87rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--lavender);
+            background: var(--lavender-ultra);
+        }
+
+        .nav-links a .ni {
+            font-size: 0.95rem
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .nav-pts {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #FEF8E7, #FDF2C4);
+            border: 1.5px solid rgba(245, 200, 66, 0.4);
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-pts:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 200, 66, 0.25)
+        }
+
+        .nav-auth-btn {
+            padding: 9px 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-head);
+            font-size: 0.87rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--lavender), #6058B0);
+            color: #fff;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(124, 111, 196, 0.35);
+        }
+
+        .nav-auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 111, 196, 0.5)
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            background: none;
+            border: none
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: var(--transition)
+        }
+
+        /* ══════════════════════════════
+   PAGES
+══════════════════════════════ */
+        .page {
+            display: none;
+            padding-top: 70px;
+            min-height: 100vh
+        }
+
+        .page.active {
+            display: block
+        }
+
+        /* ══════════════════════════════
+   HOME — HERO
+══════════════════════════════ */
+        .hero {
+            min-height: calc(100vh - 70px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(160deg, #FDFCFF 0%, #F0EDFB 35%, #EBF5EE 70%, #FDE8EF 100%);
+        }
+
+        /* Mesh gradient blobs */
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .hero-blob-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 111, 196, 0.18) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation: blobDrift 10s ease-in-out infinite
+        }
+
+        .hero-blob-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(92, 158, 110, 0.15) 0%, transparent 70%);
+            bottom: -80px;
+            left: -80px;
+            animation: blobDrift 12s ease-in-out infinite reverse
+        }
+
+        .hero-blob-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(232, 121, 154, 0.12) 0%, transparent 70%);
+            top: 30%;
+            left: 30%;
+            animation: blobDrift 15s ease-in-out infinite 3s
+        }
+
+        @keyframes blobDrift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            50% {
+                transform: translate(25px, -20px) scale(1.06)
+            }
+        }
+
+        /* Grid pattern overlay */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: linear-gradient(rgba(124, 111, 196, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 111, 196, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Left text */
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(124, 111, 196, 0.1);
+            border: 1px solid rgba(124, 111, 196, 0.2);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--lavender);
+            margin-bottom: 24px;
+            letter-spacing: 0.3px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero-tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--lavender);
+            animation: pulse-dot 2s infinite
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.4)
+            }
+        }
+
+        .hero-h1 {
+            font-family: var(--font-head);
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--ink);
+            margin-bottom: 20px;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        .hero-h1 .gr {
+            background: linear-gradient(135deg, var(--lavender), var(--blush));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-h1 .gr2 {
+            background: linear-gradient(135deg, var(--sage), var(--sky));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-p {
+            font-size: 1.1rem;
+            color: var(--ink-soft);
+            line-height: 1.75;
+            max-width: 460px;
+            margin-bottom: 36px;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .btn-hero-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, var(--lavender), #6058B0);
+            color: #fff;
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 28px rgba(124, 111, 196, 0.4);
+            text-decoration: none;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(124, 111, 196, 0.55)
+        }
+
+        .btn-hero-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 32px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(124, 111, 196, 0.25);
+            color: var(--lavender);
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-hero-outline:hover {
+            background: #fff;
+            border-color: var(--lavender);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(124, 111, 196, 0.15)
+        }
+
+        /* Hero stats */
+        .hero-stats {
+            display: flex;
+            gap: 0;
+            margin-top: 44px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(124, 111, 196, 0.12);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            animation: fadeUp 0.6s 0.4s ease both;
+            width: fit-content;
+        }
+
+        .h-stat {
+            padding: 16px 28px;
+            text-align: center;
+            border-right: 1px solid rgba(124, 111, 196, 0.1);
+        }
+
+        .h-stat:last-child {
+            border-right: none
+        }
+
+        .h-stat-num {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--lavender), var(--blush));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .h-stat-label {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px
+        }
+
+        /* ── HERO VISUAL RIGHT ── */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        /* Central dashboard card */
+        .hero-dashboard {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(18, 16, 42, 0.12), 0 0 0 1px rgba(124, 111, 196, 0.06);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hdb-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .hdb-title {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--ink);
+            font-size: 1rem
+        }
+
+        .hdb-badge {
+            background: linear-gradient(135deg, var(--lavender-pale), #EAE7F8);
+            color: var(--lavender);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 4px 12px;
+        }
+
+        /* Mood ring chart */
+        .mood-ring {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .mood-ring svg {
+            transform: rotate(-90deg)
+        }
+
+        .mood-ring-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mood-ring-emoji {
+            font-size: 1.8rem
+        }
+
+        .mood-ring-text {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--ink-soft)
+        }
+
+        /* Mini bars */
+        .mini-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px
+        }
+
+        .mini-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .mini-bar-label {
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+            font-weight: 600;
+            width: 60px;
+            flex-shrink: 0
+        }
+
+        .mini-bar-track {
+            flex: 1;
+            height: 7px;
+            background: #F0EDFB;
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .mini-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            animation: barGrow 1.5s cubic-bezier(0.4, 0, 0.2, 1) both
+        }
+
+        @keyframes barGrow {
+            from {
+                width: 0 !important
+            }
+
+            to {}
+        }
+
+        .mbf-1 {
+            background: linear-gradient(90deg, var(--lavender), var(--lavender-glow));
+            width: 75%
+        }
+
+        .mbf-2 {
+            background: linear-gradient(90deg, var(--sage), var(--sage-light));
+            width: 58%
+        }
+
+        .mbf-3 {
+            background: linear-gradient(90deg, var(--blush), #F2A8BE);
+            width: 42%
+        }
+
+        .mini-bar-val {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--ink-muted)
+        }
+
+        /* Task pills */
+        .task-pills {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .task-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(124, 111, 196, 0.08);
+        }
+
+        .task-pill-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .tpc-done {
+            background: var(--sage);
+            color: #fff
+        }
+
+        .tpc-todo {
+            background: var(--lavender-pale);
+            color: var(--lavender)
+        }
+
+        .task-pill-text {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink);
+            flex: 1
+        }
+
+        .task-pill-pts {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--gold-dark)
+        }
+
+        /* Floating cards around dashboard */
+        .float-card {
+            position: absolute;
+            background: #fff;
+            border-radius: 16px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 28px rgba(18, 16, 42, 0.12);
+            border: 1px solid rgba(124, 111, 196, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink);
+            white-space: nowrap;
+            z-index: 3;
+            animation: floatCard ease-in-out infinite;
+        }
+
+        .fc-1 {
+            top: -20px;
+            left: -30px;
+            animation-duration: 5s
+        }
+
+        .fc-2 {
+            bottom: 60px;
+            left: -40px;
+            animation-duration: 6s;
+            animation-delay: 1s
+        }
+
+        .fc-3 {
+            top: 30px;
+            right: -35px;
+            animation-duration: 7s;
+            animation-delay: 0.5s
+        }
+
+        .fc-4 {
+            bottom: -20px;
+            right: 20px;
+            animation-duration: 5.5s;
+            animation-delay: 1.5s
+        }
+
+        @keyframes floatCard {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .fc-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        .fc-dot-green {
+            background: #22C55E;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5)
+        }
+
+        .fc-dot-purple {
+            background: var(--lavender);
+            box-shadow: 0 0 8px rgba(124, 111, 196, 0.5)
+        }
+
+        .fc-dot-pink {
+            background: var(--blush);
+            box-shadow: 0 0 8px rgba(232, 121, 154, 0.5)
+        }
+
+        .fc-dot-gold {
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(245, 200, 66, 0.5)
+        }
+
+        .fc-emoji {
+            font-size: 1.1rem
+        }
+
+        /* ══════════════════════════════
+   FEATURES SECTION
+══════════════════════════════ */
+        .features-section {
+            padding: 100px 2rem;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(124, 111, 196, 0.05) 0%, transparent 100%);
+        }
+
+        .section-head {
+            max-width: 600px;
+            margin: 0 auto 64px;
+            text-align: center
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--lavender);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .section-sub {
+            color: var(--ink-soft);
+            font-size: 1rem;
+            line-height: 1.7
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .feat-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 32px 26px;
+            border: 1px solid rgba(124, 111, 196, 0.08);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            group: true;
+        }
+
+        .feat-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, transparent 60%, rgba(124, 111, 196, 0.04) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(18, 16, 42, 0.1);
+            border-color: rgba(124, 111, 196, 0.2);
+        }
+
+        .feat-card:hover::before {
+            opacity: 1
+        }
+
+        .feat-icon-wrap {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .feat-card:hover .feat-icon-wrap {
+            transform: scale(1.08) rotate(-3deg)
+        }
+
+        .fi-1 {
+            background: linear-gradient(135deg, #EAE7F8, #D8D0F5)
+        }
+
+        .fi-2 {
+            background: linear-gradient(135deg, #EBF5EE, #C8E4CE)
+        }
+
+        .fi-3 {
+            background: linear-gradient(135deg, #FDE8EF, #F5C4D4)
+        }
+
+        .fi-4 {
+            background: linear-gradient(135deg, #FEF8E7, #F5E8A0)
+        }
+
+        .feat-title {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 10px
+        }
+
+        .feat-desc {
+            font-size: 0.87rem;
+            color: var(--ink-soft);
+            line-height: 1.65;
+            margin-bottom: 18px
+        }
+
+        .feat-link {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--lavender);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            transition: gap 0.2s;
+        }
+
+        .feat-card:hover .feat-link {
+            gap: 9px
+        }
+
+        /* ══════════════════════════════
+   HOW IT WORKS
+══════════════════════════════ */
+        .hiw-section {
+            padding: 100px 2rem;
+            background: linear-gradient(180deg, #F5F3FD 0%, var(--white) 100%);
+        }
+
+        .hiw-inner {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .hiw-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 0
+        }
+
+        .hiw-step {
+            text-align: center;
+            padding: 20px;
+            position: relative
+        }
+
+        .hiw-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 40px;
+            font-size: 1.5rem;
+            color: var(--lavender-pale);
+        }
+
+        .hiw-step:last-child::after {
+            display: none
+        }
+
+        .hiw-num {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--lavender), #6058B0);
+            color: #fff;
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            box-shadow: 0 8px 24px rgba(124, 111, 196, 0.35);
+            transition: var(--transition);
+        }
+
+        .hiw-step:hover .hiw-num {
+            transform: scale(1.1) rotate(-5deg)
+        }
+
+        .hiw-step h4 {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 8px
+        }
+
+        .hiw-step p {
+            font-size: 0.86rem;
+            color: var(--ink-soft);
+            line-height: 1.65
+        }
+
+        /* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+        .test-section {
+            padding: 100px 2rem;
+            background: var(--white);
+        }
+
+        .test-inner {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 0
+        }
+
+        .test-card {
+            border-radius: var(--radius);
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .test-card:nth-child(1) {
+            background: linear-gradient(135deg, #EAE7F8, #F5F3FD)
+        }
+
+        .test-card:nth-child(2) {
+            background: linear-gradient(135deg, #EBF5EE, #F5FAF6);
+            margin-top: 24px
+        }
+
+        .test-card:nth-child(3) {
+            background: linear-gradient(135deg, #FDE8EF, #FEF4F7)
+        }
+
+        .test-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow)
+        }
+
+        .test-big-quote {
+            font-size: 5rem;
+            line-height: 0.8;
+            font-family: Georgia, serif;
+            color: rgba(124, 111, 196, 0.15);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .test-text {
+            font-size: 0.95rem;
+            color: var(--ink);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px
+        }
+
+        .test-author {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .test-av {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .tav-1 {
+            background: linear-gradient(135deg, var(--lavender), var(--lavender-glow))
+        }
+
+        .tav-2 {
+            background: linear-gradient(135deg, var(--sage), #7DC48A)
+        }
+
+        .tav-3 {
+            background: linear-gradient(135deg, var(--blush), #F2A8BE)
+        }
+
+        .test-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--ink)
+        }
+
+        .test-tag {
+            font-size: 0.75rem;
+            color: var(--ink-soft)
+        }
+
+        .test-stars {
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-bottom: 6px
+        }
+
+        /* ══════════════════════════════
+   CTA SECTION
+══════════════════════════════ */
+        .cta-section {
+            padding: 80px 2rem;
+        }
+
+        .cta-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #12102A, #2A1F42, #1E1A3E);
+            border-radius: 32px;
+            padding: 72px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(18, 16, 42, 0.2);
+        }
+
+        .cta-inner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124, 111, 196, 0.25) 0%, transparent 70%);
+        }
+
+        .cta-title {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-sub {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1
+        }
+
+        .btn-cta-white {
+            padding: 15px 32px;
+            border-radius: 40px;
+            border: none;
+            background: #fff;
+            color: var(--lavender);
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3)
+        }
+
+        .btn-cta-outline {
+            padding: 14px 32px;
+            border-radius: 40px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: #fff;
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5)
+        }
+
+        /* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+        footer {
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.55);
+            padding: 64px 2rem 28px;
+            font-size: 0.875rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px
+        }
+
+        .footer-brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-head);
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            line-height: 1.7;
+            max-width: 260px
+        }
+
+        .footer-col h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 14px;
+            font-family: var(--font-head);
+            font-size: 0.95rem
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.2s
+        }
+
+        .footer-col a:hover {
+            color: var(--lavender-glow)
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-crisis {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.82rem
+        }
+
+        .footer-crisis strong {
+            color: #fff
+        }
+
+        /* ══════════════════════════════
+   CHAT PAGE
+══════════════════════════════ */
+        .chat-page {
+            background: linear-gradient(180deg, #F5F3FD 0%, var(--white) 100%);
+            min-height: calc(100vh - 70px);
+        }
+
+        .chat-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 36px 2rem 140px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .chat-top {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(124, 111, 196, 0.08);
+        }
+
+        .chat-top-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .ai-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--lavender), var(--lavender-glow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 6px 18px rgba(124, 111, 196, 0.35);
+        }
+
+        .ai-info h3 {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--ink)
+        }
+
+        .ai-info p {
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22C55E;
+            animation: pulse-dot 2s infinite
+        }
+
+        .crisis-alert {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: linear-gradient(135deg, #FDE8EF, #FEF4F7);
+            border: 1px solid rgba(232, 121, 154, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            font-size: 0.85rem;
+            color: var(--ink-mid);
+            margin-bottom: 16px;
+        }
+
+        .crisis-alert a {
+            color: var(--lavender);
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .mood-strip {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .mood-pill {
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1.5px solid rgba(124, 111, 196, 0.15);
+            background: #fff;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mood-pill:hover,
+        .mood-pill.sel {
+            background: var(--lavender-ultra);
+            border-color: var(--lavender);
+            color: var(--lavender);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 111, 196, 0.15);
+        }
+
+        .chat-messages {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            overflow-y: auto;
+            padding: 4px 0;
+            max-height: calc(100vh - 400px);
+            min-height: 260px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 3px
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--lavender-pale)
+        }
+
+        .msg {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end
+        }
+
+        .msg.user {
+            flex-direction: row-reverse
+        }
+
+        .msg-av {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .msg.ai .msg-av {
+            background: linear-gradient(135deg, var(--lavender), var(--lavender-glow))
+        }
+
+        .msg.user .msg-av {
+            background: var(--sage-pale)
+        }
+
+        .msg-bubble {
+            max-width: 65%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.93rem;
+            line-height: 1.65;
+        }
+
+        .msg.ai .msg-bubble {
+            background: #fff;
+            border: 1px solid rgba(124, 111, 196, 0.1);
+            border-bottom-left-radius: 4px;
+            color: var(--ink);
+            box-shadow: 0 2px 12px rgba(18, 16, 42, 0.06);
+        }
+
+        .msg.user .msg-bubble {
+            background: linear-gradient(135deg, var(--lavender), #6058B0);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 16px rgba(124, 111, 196, 0.3);
+        }
+
+        .msg-time {
+            font-size: 0.7rem;
+            color: var(--ink-muted);
+            margin-top: 4px
+        }
+
+        .msg.user .msg-time {
+            text-align: right
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 0
+        }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--lavender-pale);
+            border-radius: 50%;
+            animation: typingBounce 1.4s ease-in-out infinite
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: .2s
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: .4s
+        }
+
+        @keyframes typingBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0)
+            }
+
+            30% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .chat-input-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(253, 252, 255, 0.94);
+            backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(124, 111, 196, 0.1);
+            padding: 14px 2rem;
+            box-shadow: 0 -8px 32px rgba(18, 16, 42, 0.06);
+        }
+
+        .chat-input-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .quick-replies {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .qr {
+            padding: 6px 13px;
+            border-radius: 20px;
+            border: 1.5px solid rgba(124, 111, 196, 0.15);
+            background: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .qr:hover {
+            background: var(--lavender-ultra);
+            border-color: var(--lavender);
+            color: var(--lavender)
+        }
+
+        .chat-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end
+        }
+
+        .chat-textarea {
+            flex: 1;
+            border: 1.5px solid rgba(124, 111, 196, 0.2);
+            border-radius: 18px;
+            padding: 13px 18px;
+            font-family: var(--font-body);
+            font-size: 0.94rem;
+            color: var(--ink);
+            resize: none;
+            min-height: 50px;
+            max-height: 130px;
+            outline: none;
+            background: #fff;
+            transition: var(--transition);
+        }
+
+        .chat-textarea:focus {
+            border-color: var(--lavender);
+            box-shadow: 0 0 0 4px rgba(124, 111, 196, 0.1)
+        }
+
+        .chat-send {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lavender), #6058B0);
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(124, 111, 196, 0.4);
+        }
+
+        .chat-send:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(124, 111, 196, 0.55)
+        }
+
+        /* ══════════════════════════════
+   GAMES PAGE
+══════════════════════════════ */
+        .games-page {
+            padding: 40px 2rem 60px;
+            background: linear-gradient(180deg, #F5F3FD 0%, var(--white) 100%)
+        }
+
+        .games-inner {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .game-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(124, 111, 196, 0.08);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(18, 16, 42, 0.1);
+            border-color: rgba(124, 111, 196, 0.2)
+        }
+
+        .game-banner {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            position: relative;
+        }
+
+        .gb-1 {
+            background: linear-gradient(135deg, #E8D5F8, #C8B0E8)
+        }
+
+        .gb-2 {
+            background: linear-gradient(135deg, #D5F0E0, #A8D5B5)
+        }
+
+        .gb-3 {
+            background: linear-gradient(135deg, #FDE0EA, #F5B8CC)
+        }
+
+        .gb-4 {
+            background: linear-gradient(135deg, #FEF0C0, #F5D870)
+        }
+
+        .game-pts-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 4px 11px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .game-info {
+            padding: 22px
+        }
+
+        .game-info h3 {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 7px
+        }
+
+        .game-info p {
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+            line-height: 1.6;
+            margin-bottom: 18px
+        }
+
+        .game-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        /* Game modal */
+        .gmodal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(18, 16, 42, 0.7);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gmodal.open {
+            display: flex
+        }
+
+        .gmodal-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 560px;
+            width: 100%;
+            padding: 36px;
+            max-height: 88vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(18, 16, 42, 0.3);
+            animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .gmodal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--lavender-ultra);
+            border: none;
+            cursor: pointer;
+            color: var(--lavender);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .gmodal-close:hover {
+            background: var(--lavender);
+            color: #fff
+        }
+
+        /* ══════════════════════════════
+   TASKS PAGE
+══════════════════════════════ */
+        .tasks-page {
+            padding: 40px 2rem 60px;
+            background: linear-gradient(180deg, #EBF5EE 0%, var(--white) 100%);
+        }
+
+        .tasks-inner {
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .tasks-toprow {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px
+        }
+
+        .streak-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #FFF3E0, #FDE8D0);
+            border: 1.5px solid rgba(255, 122, 92, 0.25);
+            border-radius: 30px;
+            padding: 10px 18px;
+        }
+
+        .streak-chip .fire {
+            font-size: 1.2rem
+        }
+
+        .streak-big {
+            font-family: var(--font-head);
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--coral)
+        }
+
+        .streak-lbl {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(255, 122, 92, 0.7)
+        }
+
+        .prog-wrap {
+            background: rgba(124, 111, 196, 0.1);
+            border-radius: 30px;
+            height: 10px;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .prog-bar {
+            height: 100%;
+            border-radius: 30px;
+            background: linear-gradient(90deg, var(--lavender), var(--sage));
+            transition: width .6s ease;
+        }
+
+        .cat-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px
+        }
+
+        .cat-tab {
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1.5px solid rgba(124, 111, 196, 0.15);
+            background: #fff;
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            transition: var(--transition);
+        }
+
+        .cat-tab.active,
+        .cat-tab:hover {
+            background: var(--lavender);
+            border-color: var(--lavender);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(124, 111, 196, 0.3);
+        }
+
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .task-item {
+            background: #fff;
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(124, 111, 196, 0.06);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .task-item:hover {
+            border-color: rgba(124, 111, 196, 0.2);
+            transform: translateX(4px);
+            box-shadow: var(--shadow)
+        }
+
+        .task-item.done {
+            opacity: 0.6
+        }
+
+        .task-chk {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 2px solid rgba(124, 111, 196, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .task-item.done .task-chk {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #fff
+        }
+
+        .task-content {
+            flex: 1
+        }
+
+        .task-name {
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: var(--ink)
+        }
+
+        .task-item.done .task-name {
+            text-decoration: line-through;
+            color: var(--ink-muted)
+        }
+
+        .task-desc {
+            font-size: 0.81rem;
+            color: var(--ink-soft);
+            margin-top: 3px
+        }
+
+        .task-r {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .pts-badge {
+            background: linear-gradient(135deg, #FEF8E7, #FDF2C4);
+            border: 1px solid rgba(245, 200, 66, 0.35);
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 0.77rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .cat-badge {
+            font-size: 0.72rem;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-weight: 700
+        }
+
+        .cb-mind {
+            background: var(--lavender-ultra);
+            color: var(--lavender)
+        }
+
+        .cb-body {
+            background: var(--sage-pale);
+            color: var(--sage)
+        }
+
+        .cb-social {
+            background: var(--blush-pale);
+            color: var(--blush)
+        }
+
+        .cb-focus {
+            background: #FEF8E7;
+            color: var(--gold-dark)
+        }
+
+        .rewards-wrap {
+            margin-top: 48px
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 14px;
+            margin-top: 16px
+        }
+
+        .rbadge {
+            background: #fff;
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .rbadge.earned {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, #FFFBEF, #FEF8E0)
+        }
+
+        .rbadge.locked {
+            opacity: 0.45;
+            filter: grayscale(0.4)
+        }
+
+        .rbadge-icon {
+            font-size: 2.4rem;
+            margin-bottom: 8px
+        }
+
+        .rbadge-name {
+            font-weight: 800;
+            font-size: 0.87rem;
+            color: var(--ink)
+        }
+
+        .rbadge-req {
+            font-size: 0.73rem;
+            color: var(--ink-muted);
+            margin-top: 4px
+        }
+
+        /* ══════════════════════════════
+   DOCTORS PAGE
+══════════════════════════════ */
+        .doctors-page {
+            padding: 40px 2rem 60px;
+            background: linear-gradient(180deg, #FDE8EF 0%, var(--white) 100%);
+        }
+
+        .doctors-inner {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 20px 0 28px
+        }
+
+        .filter-chip {
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1.5px solid rgba(124, 111, 196, 0.15);
+            background: #fff;
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            transition: var(--transition);
+        }
+
+        .filter-chip.active,
+        .filter-chip:hover {
+            background: var(--lavender);
+            border-color: var(--lavender);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(124, 111, 196, 0.3);
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px
+        }
+
+        .doc-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(124, 111, 196, 0.08);
+            transition: var(--transition);
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: rgba(124, 111, 196, 0.2)
+        }
+
+        .doc-top {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px
+        }
+
+        .doc-av {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .doc-name {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--ink);
+            font-size: 0.97rem
+        }
+
+        .doc-spec {
+            font-size: 0.79rem;
+            color: var(--lavender);
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .doc-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: var(--ink-soft)
+        }
+
+        .stars {
+            color: var(--gold)
+        }
+
+        .doc-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px
+        }
+
+        .doc-tag {
+            background: var(--lavender-ultra);
+            color: var(--lavender);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.73rem;
+            font-weight: 700;
+        }
+
+        .doc-avail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--sage);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .avail-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sage);
+            animation: pulse-dot 2s infinite
+        }
+
+        .doc-actions {
+            display: flex;
+            gap: 8px
+        }
+
+        /* ══════════════════════════════
+   PROFILE PAGE
+══════════════════════════════ */
+        .profile-page {
+            padding: 40px 2rem 60px;
+            background: linear-gradient(180deg, #EAE7F8 0%, var(--white) 100%);
+        }
+
+        .profile-inner {
+            max-width: 940px;
+            margin: 0 auto
+        }
+
+        .profile-hero {
+            background: linear-gradient(135deg, #12102A, #2A1F42, #1E1A3E);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(18, 16, 42, 0.15);
+        }
+
+        .profile-hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 111, 196, 0.25) 0%, transparent 70%);
+            top: -100px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        .profile-av {
+            width: 84px;
+            height: 84px;
+            border-radius: 24px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-info h2 {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 900
+        }
+
+        .profile-info p {
+            opacity: 0.6;
+            font-size: 0.88rem;
+            margin-top: 5px
+        }
+
+        .profile-stats-row {
+            display: flex;
+            gap: 32px;
+            margin-left: auto;
+            flex-wrap: wrap
+        }
+
+        .pstat {
+            text-align: center
+        }
+
+        .pstat-num {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 900
+        }
+
+        .pstat-lbl {
+            font-size: 0.72rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        .pcard {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(124, 111, 196, 0.08)
+        }
+
+        .pcard h3 {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 0.97rem;
+            color: var(--ink);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .level-center {
+            text-align: center;
+            padding: 8px 0
+        }
+
+        .level-orb {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, var(--gold), #F5A623);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 6px 20px rgba(245, 200, 66, 0.4);
+        }
+
+        .level-name {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--ink)
+        }
+
+        .level-xp {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            margin: 5px 0 12px
+        }
+
+        .level-bar-wrap {
+            background: var(--lavender-ultra);
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden
+        }
+
+        .level-bar {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, var(--gold), var(--coral));
+            transition: width 1s ease
+        }
+
+        .streak-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #FFF3E0, #FDE8D0);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 14px
+        }
+
+        .streak-fire {
+            font-size: 2rem
+        }
+
+        .streak-num {
+            font-family: var(--font-head);
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--coral)
+        }
+
+        .streak-sub-lbl {
+            font-size: 0.78rem;
+            color: rgba(255, 122, 92, 0.7)
+        }
+
+        .streak-dots {
+            display: flex;
+            gap: 5px;
+            margin-top: 12px
+        }
+
+        .sdot {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            transition: background 0.3s
+        }
+
+        .mood-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 11px
+        }
+
+        .mb-row {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .mb-label {
+            font-size: 0.82rem;
+            color: var(--ink-soft);
+            font-weight: 600;
+            width: 68px;
+            flex-shrink: 0
+        }
+
+        .mb-track {
+            flex: 1;
+            height: 8px;
+            background: var(--lavender-ultra);
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .mb-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, var(--lavender), var(--sage))
+        }
+
+        .mb-val {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            font-weight: 600
+        }
+
+        .achiev-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .achiev {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #FEF8E7, #FDF2C4);
+            border-radius: 12px;
+            padding: 13px 14px;
+        }
+
+        .achiev-icon {
+            font-size: 1.5rem
+        }
+
+        .achiev-name {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--ink)
+        }
+
+        .achiev-sub {
+            font-size: 0.75rem;
+            color: var(--ink-soft)
+        }
+
+        .achiev-pts {
+            margin-left: auto;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--gold-dark)
+        }
+
+        /* ══════════════════════════════
+   UNIVERSAL BUTTONS
+══════════════════════════════ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--lavender), #6058B0);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(124, 111, 196, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(124, 111, 196, 0.5)
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--sage), #4A8A5C);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(92, 158, 110, 0.3)
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(92, 158, 110, 0.45)
+        }
+
+        .btn-ghost {
+            background: var(--lavender-ultra);
+            color: var(--lavender);
+            border: 1px solid rgba(124, 111, 196, 0.15)
+        }
+
+        .btn-ghost:hover {
+            background: var(--lavender);
+            color: #fff
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.82rem
+        }
+
+        /* ── TOAST ── */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .toast {
+            background: var(--ink);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            box-shadow: 0 8px 24px rgba(18, 16, 42, 0.2);
+            animation: toastIn 0.3s ease;
+            max-width: 280px;
+        }
+
+        @keyframes toastIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .hiw-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .hiw-step::after {
+                display: none
+            }
+
+            .test-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .test-card:nth-child(2) {
+                margin-top: 0
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:768px) {
+            .hero-inner {
+                grid-template-columns: 1fr
+            }
+
+            .hero-visual {
+                display: none
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(253, 252, 255, 0.98);
+                backdrop-filter: blur(24px);
+                flex-direction: column;
+                padding: 12px 16px;
+                border-bottom: 1px solid rgba(124, 111, 196, 0.1);
+                box-shadow: 0 12px 32px rgba(18, 16, 42, 0.08);
+            }
+
+            .nav-links.open {
+                display: flex
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 11px 16px
+            }
+
+            .hamburger {
+                display: flex
+            }
+
+            .nav-auth-btn {
+                display: none
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hiw-grid {
+                grid-template-columns: 1fr
+            }
+
+            .test-grid {
+                grid-template-columns: 1fr
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cta-inner {
+                padding: 48px 28px
+            }
+
+            .hero-stats {
+                width: 100%
+            }
+        }
+
+        @media(max-width:480px) {
+            .auth-card {
+                padding: 36px 24px
+            }
+
+            nav {
+                padding: 0 1rem
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════
+     AUTH — LOGIN
+═══════════════════════════════ -->
+    <div class="auth-page active" id="login-page">
+        <div class="auth-bg-orb"></div>
+        <div class="auth-bg-orb"></div>
+        <div class="auth-bg-orb"></div>
+        <div class="auth-particles" id="login-particles"></div>
+
+        <div class="auth-card">
+            <div class="auth-logo">
+                <div class="auth-logo-orb">💜</div>
+                Serenity
+            </div>
+            <div class="auth-title">Welcome back 🌸</div>
+            <div class="auth-subtitle">Sign in to continue your wellness journey</div>
+
+            <div class="auth-error" id="login-error">Incorrect email or password. Please try again.</div>
+
+            <div class="auth-field">
+                <label>Email Address</label>
+                <input type="email" class="auth-input" id="login-email" placeholder="you@example.com">
+            </div>
+            <div class="auth-field">
+                <label>Password</label>
+                <input type="password" class="auth-input" id="login-pass" placeholder="••••••••">
+            </div>
+
+            <div style="text-align:right;margin:-8px 0 16px">
+                <a href="#" style="font-size:0.82rem;color:rgba(255,255,255,0.45);text-decoration:none"
+                    onclick="showToast('Password reset link sent! 📧')">Forgot password?</a>
+            </div>
+
+            <button class="auth-btn" onclick="doLogin()">Sign In to Serenity</button>
+
+            <div class="auth-divider">or continue with</div>
+            <div class="auth-social-row">
+                <button class="auth-social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+                <button class="auth-social-btn" onclick="socialLogin('Facebook')">📘 Facebook</button>
+            </div>
+
+            <div class="auth-switch">
+                Don't have an account? <a onclick="showPage('signup-page')">Create one free →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+     AUTH — SIGNUP
+═══════════════════════════════ -->
+    <div class="auth-page" id="signup-page">
+        <div class="auth-bg-orb"></div>
+        <div class="auth-bg-orb"></div>
+        <div class="auth-bg-orb"></div>
+
+        <div class="auth-card">
+            <div class="auth-logo">
+                <div class="auth-logo-orb">💜</div>
+                Serenity
+            </div>
+            <div class="auth-title">Join Serenity 🌱</div>
+            <div class="auth-subtitle">Your safe space starts here — free forever</div>
+
+            <div class="auth-error" id="signup-error">Please fill in all fields correctly.</div>
+
+            <div class="auth-field">
+                <label>Your Name</label>
+                <input type="text" class="auth-input" id="signup-name" placeholder="What should we call you?">
+            </div>
+            <div class="auth-field">
+                <label>Email Address</label>
+                <input type="email" class="auth-input" id="signup-email" placeholder="you@example.com">
+            </div>
+            <div class="auth-field">
+                <label>Password</label>
+                <input type="password" class="auth-input" id="signup-pass" placeholder="Min. 6 characters"
+                    oninput="checkStrength(this.value)">
+                <div class="strength-bar-wrap" id="strength-bars">
+                    <div class="strength-bar" id="sb1"></div>
+                    <div class="strength-bar" id="sb2"></div>
+                    <div class="strength-bar" id="sb3"></div>
+                    <div class="strength-bar" id="sb4"></div>
+                </div>
+            </div>
+
+            <div
+                style="background:rgba(124,111,196,0.08);border:1px solid rgba(124,111,196,0.15);border-radius:10px;padding:12px 14px;font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:8px">
+                🔒 We never share your data. Your conversations are private and secure.
+            </div>
+
+            <button class="auth-btn" onclick="doSignup()">Create My Account</button>
+
+            <div class="auth-divider">or sign up with</div>
+            <div class="auth-social-row">
+                <button class="auth-social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+                <button class="auth-social-btn" onclick="socialLogin('Facebook')">📘 Facebook</button>
+            </div>
+
+            <div class="auth-switch">
+                Already have an account? <a onclick="showPage('login-page')">Sign in →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+     MAIN APP
+═══════════════════════════════ -->
+    <!-- NAV -->
+    <nav id="main-nav" style="display:none">
+        <div class="nav-logo" onclick="showPage('home')">
+            <div class="nav-logo-orb">💜</div>
+            Serenity
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#" data-page="home" class="active"><span class="ni">🏠</span> Home</a></li>
+            <li><a href="#" data-page="chat"><span class="ni">💬</span> Talk to AI</a></li>
+            <li><a href="#" data-page="games"><span class="ni">🎮</span> Games</a></li>
+            <li><a href="#" data-page="tasks"><span class="ni">✅</span> Daily Tasks</a></li>
+            <li><a href="#" data-page="doctors"><span class="ni">🩺</span> Find Support</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="nav-pts" id="nav-pts" onclick="showPage('profile')">⭐ 240 pts</div>
+            <button class="nav-auth-btn" onclick="showPage('profile')">My Progress</button>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HOME -->
+    <div class="page" id="home">
+        <section class="hero">
+            <div class="hero-grid"></div>
+            <div class="hero-blob hero-blob-1"></div>
+            <div class="hero-blob hero-blob-2"></div>
+            <div class="hero-blob hero-blob-3"></div>
+
+            <div class="hero-inner">
+                <!-- Left -->
+                <div>
+                    <div class="hero-tag">
+                        <div class="hero-tag-dot"></div> India's #1 Mental Wellness Platform
+                    </div>
+                    <h1 class="hero-h1">You Don't Have<br>to Feel This Way<br><span class="gr">Alone.</span></h1>
+                    <p class="hero-p">A safe, private space to share your feelings, find calm, build healthy habits, and
+                        connect with real mental health professionals — 24/7.</p>
+                    <div class="hero-actions">
+                        <button class="btn-hero-primary" onclick="showPage('chat')">💬 Start Talking — Free</button>
+                        <button class="btn-hero-outline" onclick="showPage('doctors')">🩺 Find a Doctor</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="h-stat">
+                            <div class="h-stat-num">10K+</div>
+                            <div class="h-stat-label">People Helped</div>
+                        </div>
+                        <div class="h-stat">
+                            <div class="h-stat-num">50+</div>
+                            <div class="h-stat-label">Doctors</div>
+                        </div>
+                        <div class="h-stat">
+                            <div class="h-stat-num">4.9★</div>
+                            <div class="h-stat-label">Rating</div>
+                        </div>
+                        <div class="h-stat">
+                            <div class="h-stat-num">24/7</div>
+                            <div class="h-stat-label">AI Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right — Dashboard Visual -->
+                <div class="hero-visual">
+                    <!-- Floating cards -->
+                    <div class="float-card fc-1">
+                        <div class="fc-dot fc-dot-green"></div>Sera is online now
+                    </div>
+                    <div class="float-card fc-2">
+                        <div class="fc-emoji">🔥</div>7 day streak!
+                    </div>
+                    <div class="float-card fc-3">
+                        <div class="fc-dot fc-dot-gold"></div>⭐ +20 pts earned
+                    </div>
+                    <div class="float-card fc-4">
+                        <div class="fc-emoji">😌</div>Feeling calmer
+                    </div>
+
+                    <!-- Dashboard card -->
+                    <div class="hero-dashboard">
+                        <div class="hdb-header">
+                            <div class="hdb-title">Your Wellness Today</div>
+                            <div class="hdb-badge">🌸 Level 3</div>
+                        </div>
+
+                        <!-- Mood ring SVG -->
+                        <div class="mood-ring">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#EAE7F8" stroke-width="12" />
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#moodGrad)" stroke-width="12"
+                                    stroke-dasharray="220 314" stroke-linecap="round" />
+                                <defs>
+                                    <linearGradient id="moodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#7C6FC4" />
+                                        <stop offset="100%" stop-color="#E8799A" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="mood-ring-label">
+                                <div class="mood-ring-emoji">😌</div>
+                                <div class="mood-ring-text">Calm — 70%</div>
+                            </div>
+                        </div>
+
+                        <!-- Mini bars -->
+                        <div class="mini-bars">
+                            <div class="mini-bar-row">
+                                <div class="mini-bar-label">Mood</div>
+                                <div class="mini-bar-track">
+                                    <div class="mini-bar-fill mbf-1"></div>
+                                </div>
+                                <div class="mini-bar-val">75%</div>
+                            </div>
+                            <div class="mini-bar-row">
+                                <div class="mini-bar-label">Tasks</div>
+                                <div class="mini-bar-track">
+                                    <div class="mini-bar-fill mbf-2"></div>
+                                </div>
+                                <div class="mini-bar-val">58%</div>
+                            </div>
+                            <div class="mini-bar-row">
+                                <div class="mini-bar-label">Streak</div>
+                                <div class="mini-bar-track">
+                                    <div class="mini-bar-fill mbf-3"></div>
+                                </div>
+                                <div class="mini-bar-val">7 days</div>
+                            </div>
+                        </div>
+
+                        <!-- Task pills -->
+                        <div class="task-pills">
+                            <div class="task-pill">
+                                <div class="task-pill-check tpc-done">✓</div>
+                                <div class="task-pill-text">Morning mindfulness</div>
+                                <div class="task-pill-pts">+20 pts</div>
+                            </div>
+                            <div class="task-pill">
+                                <div class="task-pill-check tpc-todo">○</div>
+                                <div class="task-pill-text">10-minute walk</div>
+                                <div class="task-pill-pts">+25 pts</div>
+                            </div>
+                            <div class="task-pill">
+                                <div class="task-pill-check tpc-done">✓</div>
+                                <div class="task-pill-text">Gratitude journal</div>
+                                <div class="task-pill-pts">+15 pts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features-section">
+            <div class="features-bg"></div>
+            <div class="section-head">
+                <div class="section-eyebrow">What We Offer</div>
+                <div class="section-title">Everything you need to feel better 💜</div>
+                <div class="section-sub">Four pillars of mental wellness, thoughtfully designed and available whenever
+                    you need them.</div>
+            </div>
+            <div class="features-grid" style="max-width:1100px;margin:0 auto">
+                <div class="feat-card" onclick="showPage('chat')">
+                    <div class="feat-icon-wrap fi-1">💬</div>
+                    <div class="feat-title">AI Companion — Sera</div>
+                    <div class="feat-desc">Talk to Sera any time of day or night. She listens without judgment, responds
+                        with empathy, and is always there for you.</div>
+                    <div class="feat-link">Start talking <span>→</span></div>
+                </div>
+                <div class="feat-card" onclick="showPage('games')">
+                    <div class="feat-icon-wrap fi-2">🎮</div>
+                    <div class="feat-title">Calming Games</div>
+                    <div class="feat-desc">Mindfully designed activities — bubble popping, guided breathing, gratitude
+                        journaling, and free doodling.</div>
+                    <div class="feat-link">Explore games <span>→</span></div>
+                </div>
+                <div class="feat-card" onclick="showPage('tasks')">
+                    <div class="feat-icon-wrap fi-4">✅</div>
+                    <div class="feat-title">Daily Wellness Tasks</div>
+                    <div class="feat-desc">Small, achievable daily actions that build healthy habits. Complete them to
+                        earn points, badges, and level up.</div>
+                    <div class="feat-link">View tasks <span>→</span></div>
+                </div>
+                <div class="feat-card" onclick="showPage('doctors')">
+                    <div class="feat-icon-wrap fi-3">🩺</div>
+                    <div class="feat-title">Real Professionals</div>
+                    <div class="feat-desc">When you're ready, connect with licensed therapists and psychiatrists who
+                        genuinely care about your wellbeing.</div>
+                    <div class="feat-link">Find support <span>→</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="hiw-section">
+            <div class="hiw-inner">
+                <div class="section-head" style="margin-bottom:56px">
+                    <div class="section-eyebrow">Simple Process</div>
+                    <div class="section-title">Getting support has never been easier</div>
+                    <div class="section-sub">No forms, no waiting rooms, no stigma — just care.</div>
+                </div>
+                <div class="hiw-grid">
+                    <div class="hiw-step">
+                        <div class="hiw-num">1</div>
+                        <h4>Share Your Feelings</h4>
+                        <p>Open the AI chat and tell Sera what's going on. You can be completely honest — everything is
+                            safe and private.</p>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">2</div>
+                        <h4>Get Compassionate Support</h4>
+                        <p>Sera listens, responds with warmth, and suggests calming activities and helpful resources
+                            tailored to you.</p>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">3</div>
+                        <h4>Build Daily Habits</h4>
+                        <p>Complete gentle daily tasks, play calming games, and earn points that keep you motivated
+                            every day.</p>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">4</div>
+                        <h4>Connect with a Pro</h4>
+                        <p>When you're ready for deeper support, browse vetted professionals and book a session with one
+                            click.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="test-section">
+            <div class="test-inner">
+                <div class="section-head" style="margin-bottom:48px">
+                    <div class="section-eyebrow">Real Stories</div>
+                    <div class="section-title">Real people, real hope 🌟</div>
+                </div>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <span class="test-big-quote">"</span>
+                        <div class="test-stars">★★★★★</div>
+                        <div class="test-text">I was too scared to talk to anyone about my anxiety. Sera was the first
+                            place I felt truly heard. It helped me realize I needed — and deserved — real support.</div>
+                        <div class="test-author">
+                            <div class="test-av tav-1">A</div>
+                            <div>
+                                <div class="test-name">Anika, 24</div>
+                                <div class="test-tag">Anxiety & Stress</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="test-card">
+                        <span class="test-big-quote">"</span>
+                        <div class="test-stars">★★★★★</div>
+                        <div class="test-text">The daily tasks seem small, but they completely changed my mornings. My
+                            14-day streak is something I'm genuinely proud of — it gave me back a sense of control.
+                        </div>
+                        <div class="test-author">
+                            <div class="test-av tav-2">R</div>
+                            <div>
+                                <div class="test-name">Rahul, 31</div>
+                                <div class="test-tag">Depression Recovery</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="test-card">
+                        <span class="test-big-quote">"</span>
+                        <div class="test-stars">★★★★★</div>
+                        <div class="test-text">Finding Dr. Meera through Serenity was life-changing. The booking process
+                            was so easy, and she's incredibly compassionate. I finally feel like myself again.</div>
+                        <div class="test-author">
+                            <div class="test-av tav-3">S</div>
+                            <div>
+                                <div class="test-name">Shreya, 28</div>
+                                <div class="test-tag">Burnout & Relationships</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="cta-inner">
+                <div class="cta-title">Your journey to wellness starts today 💜</div>
+                <div class="cta-sub">No judgment. No waiting. Just care — available right now.</div>
+                <div class="cta-actions">
+                    <button class="btn-cta-white" onclick="showPage('chat')">💬 Talk to Sera Now</button>
+                    <button class="btn-cta-outline" onclick="showPage('signup-page')">Create Free Account</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="footer-brand-logo">
+                            <div class="nav-logo-orb" style="width:28px;height:28px;font-size:0.8rem">💜</div> Serenity
+                        </div>
+                        <p>A compassionate platform built to make mental health support accessible to everyone,
+                            everywhere. You are never alone.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Platform</h5>
+                        <ul>
+                            <li><a href="#" onclick="showPage('chat');return false">AI Chat</a></li>
+                            <li><a href="#" onclick="showPage('games');return false">Calming Games</a></li>
+                            <li><a href="#" onclick="showPage('tasks');return false">Daily Tasks</a></li>
+                            <li><a href="#" onclick="showPage('doctors');return false">Find Doctors</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <ul>
+                            <li><a href="#">Crisis Resources</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#" onclick="showToast('Doctor portal coming soon! 🩺')">For Doctors</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Legal</h5>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div>© 2025 Serenity. Made with ♥ for mental wellness.</div>
+                    <div class="footer-crisis">Crisis? Call <strong>iCall: 9152987821</strong> or <strong>Vandrevala:
+                            1860-2662-345</strong></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- CHAT -->
+    <div class="page" id="chat">
+        <div class="chat-page">
+            <div class="chat-wrap">
+                <div class="chat-top">
+                    <div class="chat-top-head">
+                        <div class="ai-avatar">🤖</div>
+                        <div class="ai-info">
+                            <h3>Sera — Your AI Companion</h3>
+                            <p>
+                            <div class="online-dot"></div> Online now · Safe & private · 24/7</p>
+                        </div>
+                    </div>
+                    <div class="crisis-alert">
+                        <span style="font-size:1.2rem">🆘</span>
+                        <div>In immediate danger? <strong>Call 112</strong> or iCall: <strong>9152987821</strong>. <a
+                                href="#" onclick="showPage('doctors');return false">Find a professional →</a></div>
+                    </div>
+                    <div class="mood-strip">
+                        <button class="mood-pill" onclick="selectMood('happy','😊',this)">😊 Happy</button>
+                        <button class="mood-pill" onclick="selectMood('sad','😢',this)">😢 Sad</button>
+                        <button class="mood-pill" onclick="selectMood('anxious','😰',this)">😰 Anxious</button>
+                        <button class="mood-pill" onclick="selectMood('angry','😤',this)">😤 Frustrated</button>
+                        <button class="mood-pill" onclick="selectMood('lonely','🥺',this)">🥺 Lonely</button>
+                        <button class="mood-pill" onclick="selectMood('numb','😶',this)">😶 Numb</button>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages"></div>
+            </div>
+            <div class="chat-input-bar">
+                <div class="chat-input-inner">
+                    <div class="quick-replies" id="quick-replies"></div>
+                    <div class="chat-row">
+                        <textarea class="chat-textarea" id="chat-input"
+                            placeholder="Share what's on your mind... I'm here to listen 💜" rows="1"></textarea>
+                        <button class="chat-send" id="chat-send">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAMES -->
+    <div class="page" id="games">
+        <div class="games-page">
+            <div class="games-inner">
+                <div class="section-eyebrow">Relax & Recharge</div>
+                <div class="section-title" style="margin-bottom:6px">🎮 Calming Games</div>
+                <div class="section-sub" style="margin-bottom:0">Mindfully designed to gently redirect your mind,
+                    release tension, and earn wellness points.</div>
+                <div class="games-grid">
+                    <div class="game-card" onclick="openGame('bubble')">
+                        <div class="game-banner gb-1">🫧<div class="game-pts-badge">⭐ Up to 60 pts</div>
+                        </div>
+                        <div class="game-info">
+                            <h3>Pop the Bubbles</h3>
+                            <p>Pop floating bubbles to release stress and frustration. A satisfying, mindful distraction
+                                that resets your nervous system.</p>
+                            <div class="game-footer">
+                                <button class="btn btn-ghost btn-sm">Play Now →</button>
+                                <span style="font-size:0.8rem;color:var(--gold-dark);font-weight:700">⭐ Up to 60
+                                    pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-card" onclick="openGame('breathe')">
+                        <div class="game-banner gb-2">🌬️<div class="game-pts-badge">⭐ 25 pts</div>
+                        </div>
+                        <div class="game-info">
+                            <h3>Guided Breathing</h3>
+                            <p>Follow the breathing orb through calming inhale-hold-exhale cycles. Clinically proven to
+                                lower anxiety in minutes.</p>
+                            <div class="game-footer">
+                                <button class="btn btn-ghost btn-sm">Start →</button>
+                                <span style="font-size:0.8rem;color:var(--gold-dark);font-weight:700">⭐ 25 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-card" onclick="openGame('gratitude')">
+                        <div class="game-banner gb-3">🙏<div class="game-pts-badge">⭐ 30 pts</div>
+                        </div>
+                        <div class="game-info">
+                            <h3>Gratitude Journal</h3>
+                            <p>Answer 5 warm prompts to shift your focus toward what's good in your life. Gratitude
+                                rewires the brain over time.</p>
+                            <div class="game-footer">
+                                <button class="btn btn-ghost btn-sm">Journal →</button>
+                                <span style="font-size:0.8rem;color:var(--gold-dark);font-weight:700">⭐ 30 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-card" onclick="openGame('doodle')">
+                        <div class="game-banner gb-4">🎨<div class="game-pts-badge">⭐ 15 pts</div>
+                        </div>
+                        <div class="game-info">
+                            <h3>Mindful Doodle</h3>
+                            <p>Free-form drawing with colors and brushes. Art therapy at its simplest — no skill needed,
+                                just express yourself.</p>
+                            <div class="game-footer">
+                                <button class="btn btn-ghost btn-sm">Create →</button>
+                                <span style="font-size:0.8rem;color:var(--gold-dark);font-weight:700">⭐ 15 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="background:linear-gradient(135deg,var(--lavender-ultra),var(--sage-pale));border-radius:var(--radius);padding:22px 24px;margin-top:32px;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(124,111,196,0.1)">
+                    <div style="font-size:1.5rem">💡</div>
+                    <div>
+                        <strong style="font-family:var(--font-head);color:var(--ink)">Why games help your mind</strong>
+                        <p style="font-size:0.87rem;color:var(--ink-soft);margin-top:5px;line-height:1.65">These
+                            activities engage different parts of your brain than anxious rumination, gently pulling your
+                            attention into the present moment. Even 5 minutes can meaningfully shift your mood and lower
+                            cortisol.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Game Modal -->
+        <div class="gmodal" id="game-modal">
+            <div class="gmodal-box">
+                <button class="gmodal-close" onclick="closeGame()">✕</button>
+                <div id="game-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="page" id="tasks">
+        <div class="tasks-page">
+            <div class="tasks-inner">
+                <div class="tasks-toprow">
+                    <div>
+                        <div class="section-eyebrow">Daily Wellness</div>
+                        <div class="section-title" style="margin-bottom:4px;font-size:1.8rem">✅ Your Tasks Today</div>
+                        <div style="color:var(--ink-soft);font-size:0.9rem" id="tasks-progress-label">Loading...</div>
+                    </div>
+                    <div class="streak-chip">
+                        <div class="fire">🔥</div>
+                        <div>
+                            <div class="streak-big" id="streak-display">7</div>
+                            <div class="streak-lbl">day streak</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="prog-wrap">
+                    <div class="prog-bar" id="tasks-progress-bar" style="width:0%"></div>
+                </div>
+                <div class="cat-tabs">
+                    <button class="cat-tab active" data-cat="all">🌟 All</button>
+                    <button class="cat-tab" data-cat="mind">🧘 Mind</button>
+                    <button class="cat-tab" data-cat="body">🏃 Body</button>
+                    <button class="cat-tab" data-cat="social">💌 Social</button>
+                    <button class="cat-tab" data-cat="focus">🎯 Focus</button>
+                </div>
+                <div class="tasks-list" id="tasks-list"></div>
+
+                <!-- Badges -->
+                <div class="rewards-wrap">
+                    <div class="section-eyebrow" style="margin-bottom:6px">Achievements</div>
+                    <div class="section-title" style="font-size:1.4rem;margin-bottom:4px">🏆 Badges & Rewards</div>
+                    <div style="color:var(--ink-soft);font-size:0.88rem;margin-bottom:16px">Earn badges by hitting
+                        milestones on your wellness journey.</div>
+                    <div class="rewards-grid">
+                        <div class="rbadge earned">
+                            <div class="rbadge-icon">🌱</div>
+                            <div class="rbadge-name">First Steps</div>
+                            <div class="rbadge-req">First task done ✓</div>
+                        </div>
+                        <div class="rbadge earned">
+                            <div class="rbadge-icon">🔥</div>
+                            <div class="rbadge-name">On Fire</div>
+                            <div class="rbadge-req">7-day streak ✓</div>
+                        </div>
+                        <div class="rbadge earned">
+                            <div class="rbadge-icon">💬</div>
+                            <div class="rbadge-name">Open Heart</div>
+                            <div class="rbadge-req">Talked to Sera ✓</div>
+                        </div>
+                        <div class="rbadge">
+                            <div class="rbadge-icon">🌟</div>
+                            <div class="rbadge-name">Star Achiever</div>
+                            <div class="rbadge-req">500 pts total</div>
+                        </div>
+                        <div class="rbadge locked">
+                            <div class="rbadge-icon">🏆</div>
+                            <div class="rbadge-name">Champion</div>
+                            <div class="rbadge-req">30-day streak</div>
+                        </div>
+                        <div class="rbadge locked">
+                            <div class="rbadge-icon">🧘</div>
+                            <div class="rbadge-name">Zen Master</div>
+                            <div class="rbadge-req">All tasks done</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOCTORS -->
+    <div class="page" id="doctors">
+        <div class="doctors-page">
+            <div class="doctors-inner">
+                <div class="section-eyebrow">Verified Professionals</div>
+                <div class="section-title" style="margin-bottom:6px">🩺 Find Your Support</div>
+                <div class="section-sub">Connect with compassionate, licensed mental health professionals. All doctors
+                    are verified and vetted by our team.</div>
+                <div class="filter-row">
+                    <button class="filter-chip active" onclick="filterDoctors('all',this)">All Professionals</button>
+                    <button class="filter-chip" onclick="filterDoctors('today',this)">Available Today</button>
+                    <button class="filter-chip" onclick="filterDoctors('anxiety',this)">Anxiety</button>
+                    <button class="filter-chip" onclick="filterDoctors('depression',this)">Depression</button>
+                    <button class="filter-chip" onclick="filterDoctors('trauma',this)">Trauma</button>
+                    <button class="filter-chip" onclick="filterDoctors('mindfulness',this)">Mindfulness</button>
+                </div>
+                <div class="docs-grid" id="doctors-grid"></div>
+                <div class="crisis-alert" style="margin-top:36px">
+                    <span style="font-size:1.4rem">🆘</span>
+                    <div>
+                        <strong>In a crisis right now?</strong> Please reach out immediately.<br>
+                        📞 iCall: <strong>9152987821</strong> &nbsp;|&nbsp; 📞 Vandrevala:
+                        <strong>1860-2662-345</strong> &nbsp;|&nbsp; 📞 Emergency: <strong>112</strong>
+                    </div>
+                </div>
+                <div
+                    style="background:linear-gradient(135deg,var(--sage-pale),var(--lavender-ultra));border-radius:var(--radius);padding:32px;margin-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;border:1px solid rgba(92,158,110,0.15)">
+                    <div>
+                        <div
+                            style="font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--ink);margin-bottom:6px">
+                            Are you a mental health professional?</div>
+                        <div style="font-size:0.88rem;color:var(--ink-soft)">Join our platform to reach people who
+                            genuinely need your care. Flexible scheduling, verified patients.</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="showToast('Doctor registration coming soon! 🩺')">Join as
+                        a Doctor →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="profile">
+        <div class="profile-page">
+            <div class="profile-inner">
+                <div class="profile-hero">
+                    <div class="profile-av">🧘</div>
+                    <div class="profile-info">
+                        <h2 id="profile-username">Your Wellness Journey</h2>
+                        <p>You're making real progress — be proud 💜</p>
+                    </div>
+                    <div class="profile-stats-row">
+                        <div class="pstat">
+                            <div class="pstat-num" id="profile-pts">240</div>
+                            <div class="pstat-lbl">Total Points</div>
+                        </div>
+                        <div class="pstat">
+                            <div class="pstat-num" id="profile-streak">7</div>
+                            <div class="pstat-lbl">Day Streak</div>
+                        </div>
+                        <div class="pstat">
+                            <div class="pstat-num" id="profile-level-num">3</div>
+                            <div class="pstat-lbl">Level</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <div class="pcard">
+                        <h3>⭐ Your Level</h3>
+                        <div class="level-center">
+                            <div class="level-orb">🌸</div>
+                            <div class="level-name" id="profile-level-name">Blossom 🌸</div>
+                            <div class="level-xp" id="profile-xp">340 / 500 XP</div>
+                            <div class="level-bar-wrap">
+                                <div class="level-bar" id="level-bar" style="width:68%"></div>
+                            </div>
+                            <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:8px">160 XP to next level
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pcard">
+                        <h3>🔥 Streak</h3>
+                        <div class="streak-row">
+                            <div class="streak-fire">🔥</div>
+                            <div>
+                                <div class="streak-num" id="profile-streak-2">7</div>
+                                <div class="streak-sub-lbl">consecutive days</div>
+                            </div>
+                        </div>
+                        <div style="font-size:0.85rem;color:var(--ink-soft);line-height:1.65">Complete at least 1 task
+                            today to keep your streak alive! 💪</div>
+                        <div class="streak-dots" id="streak-dots"></div>
+                    </div>
+                    <div class="pcard">
+                        <h3>📊 Mood This Week</h3>
+                        <div class="mood-bars">
+                            <div class="mb-row"><span class="mb-label">😊 Happy</span>
+                                <div class="mb-track">
+                                    <div class="mb-fill" style="width:60%"></div>
+                                </div><span class="mb-val">3 days</span>
+                            </div>
+                            <div class="mb-row"><span class="mb-label">😌 Calm</span>
+                                <div class="mb-track">
+                                    <div class="mb-fill" style="width:40%"></div>
+                                </div><span class="mb-val">2 days</span>
+                            </div>
+                            <div class="mb-row"><span class="mb-label">😰 Anxious</span>
+                                <div class="mb-track">
+                                    <div class="mb-fill" style="width:20%"></div>
+                                </div><span class="mb-val">1 day</span>
+                            </div>
+                            <div class="mb-row"><span class="mb-label">😢 Sad</span>
+                                <div class="mb-track">
+                                    <div class="mb-fill" style="width:20%"></div>
+                                </div><span class="mb-val">1 day</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pcard">
+                        <h3>🏆 Recent Achievements</h3>
+                        <div class="achiev-list">
+                            <div class="achiev">
+                                <div class="achiev-icon">🔥</div>
+                                <div>
+                                    <div class="achiev-name">7-Day Warrior</div>
+                                    <div class="achiev-sub">7-day streak maintained</div>
+                                </div>
+                                <div class="achiev-pts">+50 pts</div>
+                            </div>
+                            <div class="achiev">
+                                <div class="achiev-icon">💬</div>
+                                <div>
+                                    <div class="achiev-name">Open Heart</div>
+                                    <div class="achiev-sub">First AI conversation</div>
+                                </div>
+                                <div class="achiev-pts">+25 pts</div>
+                            </div>
+                            <div class="achiev">
+                                <div class="achiev-icon">🌱</div>
+                                <div>
+                                    <div class="achiev-name">First Steps</div>
+                                    <div class="achiev-sub">First wellness task done</div>
+                                </div>
+                                <div class="achiev-pts">+20 pts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top:24px;background:linear-gradient(135deg,var(--lavender-ultra),var(--sage-pale));border-radius:var(--radius);padding:28px;border:1px solid rgba(124,111,196,0.1)">
+                    <div
+                        style="font-family:var(--font-head);font-weight:800;font-size:1.05rem;color:var(--ink);margin-bottom:16px">
+                        Keep going today 💜</div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap">
+                        <button class="btn btn-primary" onclick="showPage('tasks')">✅ Today's Tasks</button>
+                        <button class="btn btn-ghost" onclick="showPage('chat')">💬 Talk to Sera</button>
+                        <button class="btn btn-ghost" onclick="showPage('games')">🎮 Play a Game</button>
+                        <button class="btn"
+                            style="background:transparent;border:1.5px solid rgba(124,111,196,0.2);color:var(--ink-soft)"
+                            onclick="doLogout()">Sign Out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // ════════════════════════════════════════
+        //  AUTH
+        // ════════════════════════════════════════
+        let currentUser = null;
+
+        // ── SESSION HELPERS ──
+        // Saves login for the current calendar day only
+        function saveSession(user) {
+            const today = new Date().toDateString();
+            localStorage.setItem('serenity_user', JSON.stringify({ ...user, date: today }));
+        }
+        function loadSession() {
+            try {
+                const raw = localStorage.getItem('serenity_user');
+                if (!raw) return null;
+                const saved = JSON.parse(raw);
+                const today = new Date().toDateString();
+                if (saved.date !== today) { localStorage.removeItem('serenity_user'); return null; }
+                return saved;
+            } catch (e) { return null; }
+        }
+        function clearSession() {
+            localStorage.removeItem('serenity_user');
+        }
+
+        function applyUser(user) {
+            currentUser = user;
+            const el = document.getElementById('profile-username');
+            if (el) el.textContent = `Welcome back, ${user.name} 👋`;
+        }
+
+        function showPage(id) {
+            const authPages = ['login-page', 'signup-page'];
+            const appPages = ['home', 'chat', 'games', 'tasks', 'doctors', 'profile'];
+            const isAuth = authPages.includes(id);
+            const isApp = appPages.includes(id);
+
+            document.querySelectorAll('.auth-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+            const el = document.getElementById(id);
+            if (el) el.classList.add('active');
+
+            const nav = document.getElementById('main-nav');
+            if (nav) nav.style.display = isApp ? 'flex' : 'none';
+
+            const link = document.querySelector(`.nav-links a[data-page="${id}"]`);
+            if (link) link.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('nav-links')?.classList.remove('open');
+        }
+
+        function doLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            const err = document.getElementById('login-error');
+
+            if (!email || !pass) { err.textContent = 'Please enter your email and password.'; err.classList.add('show'); return; }
+            if (pass.length < 3) { err.textContent = 'Incorrect email or password.'; err.classList.add('show'); return; }
+
+            err.classList.remove('show');
+            const name = email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1);
+            const user = { name, email };
+            applyUser(user);
+            saveSession(user);
+            showToast(`Welcome back, ${name}! 💜`);
+            showPage('home');
+        }
+
+        function doSignup() {
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const pass = document.getElementById('signup-pass').value;
+            const err = document.getElementById('signup-error');
+
+            if (!name || !email || !pass) { err.textContent = 'Please fill in all fields.'; err.classList.add('show'); return; }
+            if (pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.classList.add('show'); return; }
+            if (!email.includes('@')) { err.textContent = 'Please enter a valid email address.'; err.classList.add('show'); return; }
+
+            err.classList.remove('show');
+            const user = { name, email };
+            applyUser(user);
+            saveSession(user);
+            document.getElementById('profile-username').textContent = `Welcome, ${name} 🌱`;
+            showToast(`Welcome to Serenity, ${name}! 🌸 Let's start your journey.`, 4000);
+            showPage('home');
+        }
+
+        function doLogout() {
+            currentUser = null;
+            clearSession();
+            showToast('Signed out. See you soon! 💜');
+            setTimeout(() => showPage('login-page'), 800);
+        }
+
+        function socialLogin(provider) {
+            showToast(`Connecting with ${provider}... ✨`);
+            setTimeout(() => {
+                const user = { name: 'Friend', email: 'friend@serenity.app' };
+                applyUser(user);
+                saveSession(user);
+                showToast('Signed in successfully! Welcome 💜');
+                showPage('home');
+            }, 1200);
+        }
+
+        function checkStrength(val) {
+            const bars = [document.getElementById('sb1'), document.getElementById('sb2'), document.getElementById('sb3'), document.getElementById('sb4')];
+            bars.forEach(b => { b.className = 'strength-bar'; });
+            if (val.length === 0) return;
+            const score = (val.length >= 6 ? 1 : 0) + (val.length >= 10 ? 1 : 0) + (/[A-Z]/.test(val) && /[0-9]/.test(val) ? 1 : 0) + (/[^a-zA-Z0-9]/.test(val) ? 1 : 0);
+            const cls = score <= 1 ? 'weak' : score <= 2 ? 'fair' : 'strong';
+            for (let i = 0; i < score; i++) bars[i].classList.add(cls);
+        }
+
+        // Particles
+        function spawnParticles() {
+            const container = document.getElementById('login-particles');
+            if (!container) return;
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = 2 + Math.random() * 4;
+                p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;animation-duration:${8 + Math.random() * 12}s;animation-delay:${Math.random() * 8}s;opacity:${0.3 + Math.random() * 0.4}`;
+                container.appendChild(p);
+            }
+        }
+
+        // ════════════════════════════════════════
+        //  CORE APP
+        // ════════════════════════════════════════
+        const state = {
+            points: 240, streak: 7, level: 3, xp: 340, xpMax: 500,
+            completedTasks: new Set([0, 2]),
+            isTyping: false, activeFilter: 'all', messages: []
+        };
+
+        function showToast(msg, dur = 3000) {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            t.className = 'toast'; t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, dur);
+        }
+
+        function awardPoints(pts, label) {
+            state.points += pts; state.xp += pts;
+            updatePointsDisplay();
+            showToast(`+${pts} pts — ${label}! 🌟`);
+            if (state.xp >= state.xpMax) { state.xp -= state.xpMax; state.level++; state.xpMax = Math.floor(state.xpMax * 1.3); showToast(`🎉 Level up! You're now Level ${state.level}!`, 4000); }
+            updateProfile();
+        }
+
+        function updatePointsDisplay() {
+            const el = document.getElementById('nav-pts');
+            if (el) el.textContent = `⭐ ${state.points} pts`;
+        }
+
+        // ── AI CHAT ──
+        const aiResponses = {
+            greet: ["Hello 💜 I'm so glad you're here. This is a safe space — no judgment, just care. How are you feeling today?", "Hi there 🌸 It takes courage to reach out. What's on your mind?", "Welcome 🌿 I'm here to listen. Take your time — there's no rush."],
+            sad: ["I hear you, and what you're feeling is completely valid 💜 Sadness can feel so heavy. Can you tell me more about what's been going on?", "Thank you for trusting me with that 🌸 You don't have to carry this alone. What's been weighing on you?", "I'm really sorry you're going through this 💙 What's been happening that's made you feel this way?"],
+            anxious: ["Anxiety can feel so overwhelming 💜 Let's take this one breath at a time. What's been making you anxious?", "Your feelings are completely valid 🌿 What's one thing that's been causing the most worry?", "That constant worry is exhausting, I know 💙 Would you like to try a breathing exercise together?"],
+            angry: ["Your frustration is completely valid 💜 Anger often signals something important was hurt. What happened?", "It's okay to be angry 🌿 Would it help to talk about what's been building up?"],
+            lonely: ["Loneliness is one of the most painful feelings 💜 You reaching out right now takes real courage. Tell me more.", "I'm really glad you shared that 🌸 You matter and you deserve connection. What's been making you feel lonely?"],
+            crisis: ["I hear you, and what you're going through sounds incredibly painful 💜 I care about you and want you to be safe.\n\nPlease reach out to someone trained to help right now:\n\n📞 **iCall (India):** 9152987821\n📞 **Vandrevala Foundation:** 1860-2662-345\n📞 **Emergency:** 112\n\nI'm still here with you. Can you tell me more about what's happening?"],
+            recommend_doctor: ["Based on what you've shared, talking to a mental health professional could really help 💜 We have wonderful doctors on our platform. Check out **Find Support** in the navigation — you deserve proper care. 🌸"],
+            games: ["A little playful distraction can do wonders 🌟 Head to the **Games** tab — there's bubble popping, breathing exercises, and more. Each one earns you points too! 🎮"],
+            tasks: ["Small daily actions make a real difference 🌿 Our **Daily Tasks** page has gentle activities that lift mood and build healthy habits. Want to check them out?"],
+            general: ["Thank you for sharing that with me 💜 What feels most important to you right now?", "I really appreciate you opening up 🌸 How long have you been feeling this way?", "That makes a lot of sense 💙 What kind of support do you need most right now?", "I hear you 🌿 Sometimes just being heard is what we need most. What would feel most helpful?", "Thank you for trusting me with this 💜 Can you help me understand a bit more about what you're going through?"]
+        };
+
+        function detectIntent(m) {
+            m = m.toLowerCase();
+            if (/die|kill|suicide|end my life|not want to live|hurt myself|self.harm/i.test(m)) return 'crisis';
+            if (/doctor|therapist|professional/i.test(m)) return 'recommend_doctor';
+            if (/game|play|distract/i.test(m)) return 'games';
+            if (/task|habit|daily/i.test(m)) return 'tasks';
+            if (/sad|cry|depressed|hopeless|worthless|empty|numb/i.test(m)) return 'sad';
+            if (/anxious|anxiety|panic|worry|stress/i.test(m)) return 'anxious';
+            if (/angry|furious|frustrated|mad/i.test(m)) return 'angry';
+            if (/lonely|alone|isolated|no one/i.test(m)) return 'lonely';
+            if (/hi|hello|hey|good morning|good evening/i.test(m)) return 'greet';
+            return 'general';
+        }
+
+        function renderMessage(role, text) {
+            const msgs = document.getElementById('chat-messages');
+            const d = document.createElement('div');
+            d.className = `msg ${role}`;
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const fmt = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+            d.innerHTML = `<div class="msg-av">${role === 'ai' ? '🤖' : '🙂'}</div><div><div class="msg-bubble">${fmt}</div><div class="msg-time">${time}</div></div>`;
+            msgs.appendChild(d);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function showTyping() {
+            const msgs = document.getElementById('chat-messages');
+            const d = document.createElement('div');
+            d.className = 'msg ai'; d.id = 'typing-ind';
+            d.innerHTML = `<div class="msg-av">🤖</div><div><div class="msg-bubble" style="padding:16px 18px"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>`;
+            msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+        }
+        function removeTyping() { document.getElementById('typing-ind')?.remove() }
+
+        async function sendMessage(text) {
+            if (!text.trim() || state.isTyping) return;
+            state.isTyping = true;
+            document.getElementById('chat-input').value = '';
+            renderMessage('user', text);
+            showTyping();
+            await new Promise(r => setTimeout(r, 1200 + Math.random() * 800));
+            removeTyping();
+            const intent = detectIntent(text);
+            const pool = aiResponses[intent] || aiResponses.general;
+            renderMessage('ai', pool[Math.floor(Math.random() * pool.length)]);
+            state.isTyping = false;
+            if (state.messages.push({ role: 'user', text }) % 3 === 0) awardPoints(5, 'Sharing your feelings');
+            updateQuickReplies(intent);
+        }
+
+        function updateQuickReplies(intent) {
+            const qr = document.getElementById('quick-replies');
+            if (!qr) return;
+            const sets = {
+                sad: ['Tell me more 💬', 'I feel empty', 'I need help', 'Show me coping tips'],
+                anxious: ['What helps anxiety?', 'Breathing exercise 🫧', 'Talk to a doctor'],
+                crisis: ['Find a doctor 🩺', 'Crisis resources 🆘'],
+                general: ['I feel sad 😢', 'I\'m anxious 😰', 'I\'m lonely 🥺', 'Games 🎮', 'Daily tasks ✅']
+            };
+            const replies = sets[intent] || sets.general;
+            qr.innerHTML = replies.map(r => `<button class="qr" onclick="sendMessage('${r}')">${r}</button>`).join('');
+        }
+
+        function selectMood(mood, emoji, btn) {
+            document.querySelectorAll('.mood-pill').forEach(b => b.classList.remove('sel'));
+            btn.classList.add('sel');
+            sendMessage(`I'm feeling ${mood} ${emoji}`);
+        }
+
+        // ── GAMES ──
+        function openGame(type) {
+            const modal = document.getElementById('game-modal');
+            const content = document.getElementById('game-content');
+            modal.classList.add('open');
+            if (type === 'bubble') renderBubbleGame(content);
+            else if (type === 'breathe') renderBreathGame(content);
+            else if (type === 'gratitude') renderGratitudeGame(content);
+            else if (type === 'doodle') renderDoodleGame(content);
+        }
+        function closeGame() {
+            document.getElementById('game-modal').classList.remove('open');
+            if (state.bubbleInterval) { clearInterval(state.bubbleInterval); state.bubbleInterval = null; }
+        }
+
+        function renderBubbleGame(el) {
+            state.bubbleScore = 0;
+            el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><div style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:var(--ink)">🫧 Pop the Bubbles!</div><div style="font-size:0.83rem;color:var(--ink-soft)">Pop bubbles to release stress. 30 seconds!</div></div><div style="text-align:right"><div style="font-family:var(--font-head);font-size:1.5rem;font-weight:900;color:var(--lavender)" id="bubble-score">0</div><div style="font-size:0.72rem;color:var(--ink-muted)">popped</div></div></div><div style="background:var(--lavender-ultra);border-radius:20px;height:7px;margin-bottom:10px;overflow:hidden"><div id="bubble-timer-fill" style="height:100%;background:linear-gradient(90deg,var(--lavender),var(--sage));border-radius:20px;width:100%;transition:width .5s linear"></div></div><div id="bubble-game-area" style="width:100%;height:280px;background:linear-gradient(180deg,#EAE7F8,#EBF5EE);border-radius:14px;position:relative;overflow:hidden;cursor:crosshair"></div><div id="bubble-result" style="text-align:center;padding:16px;display:none"><div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--lavender)">Great job! 🌟</div><div style="color:var(--ink-soft);margin:8px 0">You popped <strong id="final-score">0</strong> bubbles!</div><button class="btn btn-primary" onclick="openGame('bubble')">Play Again</button></div>`;
+            const area = document.getElementById('bubble-game-area');
+            const colors = [['rgba(124,111,196,0.7)', 'rgba(170,159,216,0.85)'], ['rgba(92,158,110,0.7)', 'rgba(148,196,160,0.85)'], ['rgba(232,121,154,0.7)', 'rgba(245,168,190,0.85)'], ['rgba(245,200,66,0.7)', 'rgba(245,218,120,0.85)']];
+            const emojis = ['😌', '💆', '🌸', '✨', '💜', '🌿', '😊', '🦋', '⭐', '🎈'];
+            function spawnBubble() {
+                const b = document.createElement('div');
+                const size = 42 + Math.random() * 38, c = colors[Math.floor(Math.random() * colors.length)];
+                const left = 4 + Math.random() * 82, dur = 3 + Math.random() * 3.5;
+                b.style.cssText = `position:absolute;width:${size}px;height:${size}px;left:${left}%;border-radius:50%;background:radial-gradient(circle at 35% 35%,${c[1]},${c[0]});border:1.5px solid rgba(255,255,255,0.5);animation:floatBubble ${dur}s linear;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:inset 0 -3px 6px rgba(255,255,255,0.3),0 2px 8px rgba(0,0,0,0.06);user-select:none;bottom:-60px`;
+                b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                b.addEventListener('click', () => {
+                    b.style.transform = 'scale(1.5)'; b.style.opacity = '0'; b.style.transition = 'all 0.15s';
+                    setTimeout(() => b.remove(), 150);
+                    state.bubbleScore++;
+                    document.getElementById('bubble-score').textContent = state.bubbleScore;
+                });
+                area.appendChild(b);
+                setTimeout(() => { if (b.parentNode) b.remove(); }, dur * 1000);
+            }
+            if (!document.getElementById('bubbleCSS')) { const s = document.createElement('style'); s.id = 'bubbleCSS'; s.textContent = '@keyframes floatBubble{from{bottom:-60px}to{bottom:110%}}'; document.head.appendChild(s); }
+            let timeLeft = 30;
+            state.bubbleInterval = setInterval(() => {
+                spawnBubble(); if (Math.random() > .5) spawnBubble();
+                timeLeft -= .5;
+                const f = document.getElementById('bubble-timer-fill');
+                if (f) f.style.width = `${(timeLeft / 30) * 100}%`;
+                if (timeLeft <= 0) {
+                    clearInterval(state.bubbleInterval);
+                    area.innerHTML = '';
+                    const r = document.getElementById('bubble-result'); if (r) r.style.display = 'block';
+                    document.getElementById('final-score').textContent = state.bubbleScore;
+                    awardPoints(Math.max(10, Math.floor(state.bubbleScore * 1.5)), `Bubble game — ${state.bubbleScore} popped`);
+                }
+            }, 500);
+            for (let i = 0; i < 5; i++)setTimeout(spawnBubble, i * 200);
+        }
+
+        function renderBreathGame(el) {
+            let cycles = 0;
+            el.innerHTML = `<div style="text-align:center"><div style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:6px">🌬️ Guided Breathing</div><div style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:16px">Follow the orb — 5 cycles = 25 pts</div><div style="font-family:var(--font-head);font-size:2rem;font-weight:900;color:var(--lavender)" id="bc">0 / 5</div><div id="breath-orb" onclick="startBreath()" style="width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,var(--lavender),var(--lavender-glow));margin:24px auto;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-head);font-weight:700;font-size:1rem;box-shadow:0 0 40px rgba(124,111,196,0.3);transition:transform 4s ease-in-out,box-shadow 4s ease-in-out;cursor:pointer">Tap to Start</div><div style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--lavender);height:28px" id="bl">Ready when you are 🌿</div><div style="font-size:0.8rem;color:var(--ink-muted);margin-top:8px">Inhale 4s · Hold 4s · Exhale 6s</div></div>`;
+            window.startBreath = function () {
+                if (cycles >= 5) return;
+                runCycle();
+            };
+            function runCycle() {
+                if (cycles >= 5) {
+                    document.getElementById('breath-orb').textContent = 'Well done! 🌟';
+                    document.getElementById('bl').textContent = 'You did it! 5 full cycles 💜';
+                    awardPoints(25, 'Breathing exercise'); return;
+                }
+                const orb = document.getElementById('breath-orb'), bl = document.getElementById('bl');
+                orb.style.transform = 'scale(1.4)'; orb.style.boxShadow = '0 0 80px rgba(124,111,196,0.5)';
+                orb.textContent = 'Breathe In...'; bl.textContent = '😮‍💨 Inhale slowly...';
+                setTimeout(() => {
+                    orb.textContent = 'Hold...'; bl.textContent = '⏸️ Hold it...';
+                    setTimeout(() => {
+                        orb.style.transform = 'scale(0.85)'; orb.style.boxShadow = '0 0 20px rgba(124,111,196,0.15)';
+                        orb.textContent = 'Breathe Out...'; bl.textContent = '🌬️ Exhale slowly...';
+                        setTimeout(() => { cycles++; document.getElementById('bc').textContent = `${cycles} / 5`; runCycle(); }, 6000);
+                    }, 4000);
+                }, 4000);
+            }
+        }
+
+        function renderGratitudeGame(el) {
+            const prompts = ['Name one person who made you smile recently', 'What\'s a small thing you\'re grateful for today?', 'Describe a moment this week that felt peaceful', 'What\'s something about yourself you appreciate?', 'Name a place that makes you feel safe and happy'];
+            let current = 0; const entries = [];
+            function render() {
+                el.innerHTML = `<div style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:6px">🙏 Gratitude Journal</div><div style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:20px">Answer ${prompts.length} quick prompts</div><div style="background:var(--lavender-ultra);border-radius:var(--radius-sm);padding:20px;margin-bottom:16px"><div style="font-size:0.73rem;font-weight:700;color:var(--lavender);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Prompt ${current + 1} of ${prompts.length}</div><div style="font-family:var(--font-head);font-weight:700;color:var(--ink)">${prompts[current]}</div></div><textarea id="gi" placeholder="Write your thoughts here..." style="width:100%;min-height:90px;border:1.5px solid var(--lavender-pale);border-radius:12px;padding:12px 14px;font-family:var(--font-body);font-size:0.9rem;color:var(--ink);resize:none;outline:none" onfocus="this.style.borderColor='var(--lavender)'" onblur="this.style.borderColor='var(--lavender-pale)'"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div style="font-size:0.8rem;color:var(--ink-muted)">${current + 1} / ${prompts.length}</div><button class="btn btn-primary" onclick="nextG()">Next →</button></div>`;
+            }
+            window.nextG = function () {
+                const v = document.getElementById('gi')?.value.trim();
+                if (!v) { showToast('Please write something first 💜'); return; }
+                entries.push(v); current++;
+                if (current >= prompts.length) {
+                    el.innerHTML = `<div style="text-align:center;padding:20px 0"><div style="font-size:3rem;margin-bottom:12px">🌟</div><div style="font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:var(--ink);margin-bottom:8px">Beautiful! 💜</div><div style="color:var(--ink-soft);margin-bottom:20px">Reflecting on good things is a powerful way to shift your mood.</div><div style="background:var(--lavender-ultra);border-radius:12px;padding:16px;text-align:left;margin-bottom:20px">${entries.map((e, i) => `<div style="margin-bottom:8px"><strong style="color:var(--lavender)">Q${i + 1}:</strong> ${e}</div>`).join('')}</div><button class="btn btn-primary" onclick="openGame('gratitude')">Journal Again</button></div>`;
+                    awardPoints(30, 'Gratitude journaling');
+                } else render();
+            };
+            render();
+        }
+
+        function renderDoodleGame(el) {
+            el.innerHTML = `<div style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:6px">🎨 Mindful Doodle</div><div style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:12px">Draw freely — no rules, just expression.</div><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center"><div id="dc" style="display:flex;gap:6px">${['#7C6FC4', '#5C9E6E', '#E8799A', '#F5C842', '#FF7A5C', '#12102A', '#fff'].map(c => `<div onclick="setDC('${c}')" style="width:28px;height:28px;border-radius:50%;background:${c};cursor:pointer;border:2px solid rgba(0,0,0,0.1);transition:.2s" title="${c}"></div>`).join('')}</div><input type="range" id="bs" min="2" max="20" value="6" style="width:80px;accent-color:var(--lavender)"><button onclick="clearDoodle()" style="padding:5px 12px;border-radius:20px;border:1px solid var(--lavender-pale);background:#fff;cursor:pointer;font-size:0.8rem;color:var(--ink-soft)">Clear</button></div><canvas id="dc-canvas" width="460" height="260" style="width:100%;border-radius:14px;background:#fff;border:1.5px solid var(--lavender-pale);cursor:crosshair;touch-action:none"></canvas><div style="text-align:center;margin-top:14px"><button class="btn btn-secondary" onclick="finishDoodle()">I'm Done ✓</button></div>`;
+            let drawing = false, color = '#7C6FC4', size = 6;
+            const canvas = document.getElementById('dc-canvas'), ctx = canvas.getContext('2d');
+            document.querySelectorAll('#dc div')[0].style.border = '2px solid var(--ink)';
+            window.setDC = c => { color = c; document.querySelectorAll('#dc div').forEach(d => d.style.border = '2px solid rgba(0,0,0,0.1)'); event.target.style.border = '2px solid var(--ink)' };
+            document.getElementById('bs').addEventListener('input', e => size = e.target.value);
+            window.clearDoodle = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+            window.finishDoodle = () => { awardPoints(15, 'Mindful doodling'); showToast('Beautiful creation! 🎨'); closeGame() };
+            function gp(e) { const r = canvas.getBoundingClientRect(), sx = canvas.width / r.width, sy = canvas.height / r.height, s = e.touches ? e.touches[0] : e; return { x: (s.clientX - r.left) * sx, y: (s.clientY - r.top) * sy } }
+            canvas.onmousedown = e => { drawing = true; const p = gp(e); ctx.beginPath(); ctx.moveTo(p.x, p.y) };
+            canvas.onmousemove = e => { if (!drawing) return; const p = gp(e); ctx.strokeStyle = color; ctx.lineWidth = size; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke() };
+            canvas.onmouseup = canvas.onmouseleave = () => drawing = false;
+            canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = gp(e); ctx.beginPath(); ctx.moveTo(p.x, p.y) }, { passive: false });
+            canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = gp(e); ctx.strokeStyle = color; ctx.lineWidth = size; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke() }, { passive: false });
+            canvas.addEventListener('touchend', () => drawing = false);
+        }
+
+        // ── TASKS ──
+        const tasks = [
+            { id: 0, title: 'Morning Mindfulness', desc: '5 minutes of quiet breathing after waking up', pts: 20, cat: 'mind', emoji: '🧘' },
+            { id: 1, title: 'Hydration Check', desc: 'Drink a full glass of water and track your intake', pts: 10, cat: 'body', emoji: '💧' },
+            { id: 2, title: 'Gratitude Note', desc: 'Write down 3 things you\'re grateful for today', pts: 15, cat: 'mind', emoji: '🙏' },
+            { id: 3, title: 'Connect with Someone', desc: 'Send a kind message or call someone you care about', pts: 20, cat: 'social', emoji: '💌' },
+            { id: 4, title: '10-Minute Walk', desc: 'Step outside for fresh air and gentle movement', pts: 25, cat: 'body', emoji: '🚶' },
+            { id: 5, title: 'Digital Detox', desc: '30 minutes away from all screens — just be present', pts: 20, cat: 'mind', emoji: '📵' },
+            { id: 6, title: 'Kind Act', desc: 'Do one small thing to brighten someone else\'s day', pts: 15, cat: 'social', emoji: '🤝' },
+            { id: 7, title: 'Deep Work Block', desc: '25 minutes of focused, undistracted work', pts: 20, cat: 'focus', emoji: '🎯' },
+            { id: 8, title: 'Stretch & Move', desc: '5 minutes of gentle stretching to release tension', pts: 15, cat: 'body', emoji: '🤸' },
+            { id: 9, title: 'Journal Entry', desc: 'Write freely for 5 minutes — whatever is on your mind', pts: 20, cat: 'mind', emoji: '📓' },
+            { id: 10, title: 'Healthy Snack', desc: 'Choose a nutritious snack instead of processed food', pts: 10, cat: 'body', emoji: '🍎' },
+            { id: 11, title: 'Learn Something', desc: 'Read or watch something educational for 10 minutes', pts: 15, cat: 'focus', emoji: '📚' },
+        ];
+        const catLabels = { mind: 'Mind', body: 'Body', social: 'Social', focus: 'Focus' };
+        const catClasses = { mind: 'cb-mind', body: 'cb-body', social: 'cb-social', focus: 'cb-focus' };
+
+        function renderTasks(filter) {
+            const list = document.getElementById('tasks-list'); if (!list) return;
+            const filtered = filter === 'all' ? tasks : tasks.filter(t => t.cat === filter);
+            list.innerHTML = filtered.map(t => {
+                const done = state.completedTasks.has(t.id);
+                return `<div class="task-item${done ? ' done' : ''}" onclick="toggleTask(${t.id})" id="task-${t.id}">
+      <div class="task-chk">${done ? '✓' : ''}</div>
+      <div style="font-size:1.4rem">${t.emoji}</div>
+      <div class="task-content"><div class="task-name">${t.title}</div><div class="task-desc">${t.desc}</div></div>
+      <div class="task-r"><div class="pts-badge">⭐ ${t.pts}</div><div class="cat-badge ${catClasses[t.cat]}">${catLabels[t.cat]}</div></div>
+    </div>`;
+            }).join('');
+            updateTasksProg();
+        }
+
+        function toggleTask(id) {
+            if (state.completedTasks.has(id)) { state.completedTasks.delete(id); }
+            else { state.completedTasks.add(id); const t = tasks.find(t => t.id === id); if (t) awardPoints(t.pts, t.title); }
+            renderTasks(state.activeFilter);
+        }
+
+        function updateTasksProg() {
+            const done = state.completedTasks.size, total = tasks.length, pct = Math.round(done / total * 100);
+            const bar = document.getElementById('tasks-progress-bar');
+            const lbl = document.getElementById('tasks-progress-label');
+            if (bar) bar.style.width = `${pct}%`;
+            if (lbl) lbl.textContent = `${done} of ${total} tasks completed today`;
+        }
+
+        function filterTasks(cat) {
+            state.activeFilter = cat;
+            document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.cat-tab[data-cat="${cat}"]`)?.classList.add('active');
+            renderTasks(cat);
+        }
+
+        // ── DOCTORS ──
+        const doctors = [
+            { name: 'Dr. Priya Sharma', spec: 'Clinical Psychologist', rating: 4.9, rev: 124, tags: ['Depression', 'Anxiety', 'CBT'], avail: 'Available Today', emoji: '👩‍⚕️', bg: 'linear-gradient(135deg,var(--lavender-ultra),#D8D0F5)' },
+            { name: 'Dr. Arjun Mehta', spec: 'Psychiatrist', rating: 4.8, rev: 98, tags: ['Trauma', 'PTSD', 'Medication'], avail: 'Available Tomorrow', emoji: '👨‍⚕️', bg: 'linear-gradient(135deg,var(--sage-pale),#C0DEC8)' },
+            { name: 'Dr. Sunita Patel', spec: 'Therapist & Counselor', rating: 4.9, rev: 203, tags: ['Relationships', 'Stress', 'Grief'], avail: 'Available Today', emoji: '👩‍⚕️', bg: 'linear-gradient(135deg,#FDE8EF,#F5D0D8)' },
+            { name: 'Dr. Ravi Kumar', spec: 'Child & Adolescent Psychiatrist', rating: 4.7, rev: 87, tags: ['Youth', 'ADHD', 'Family'], avail: 'Available in 2 days', emoji: '👨‍⚕️', bg: 'linear-gradient(135deg,#FEF5D0,#F5E8A0)' },
+            { name: 'Dr. Meera Iyer', spec: 'Mindfulness & Wellness Coach', rating: 4.8, rev: 156, tags: ['Mindfulness', 'Burnout', 'Self-care'], avail: 'Available Today', emoji: '👩‍⚕️', bg: 'linear-gradient(135deg,var(--lavender-ultra),var(--sage-pale))' },
+            { name: 'Dr. Ankit Joshi', spec: 'Behavioral Therapist', rating: 4.6, rev: 72, tags: ['OCD', 'Phobias', 'DBT'], avail: 'Available Tomorrow', emoji: '👨‍⚕️', bg: 'linear-gradient(135deg,#FFE8F0,#F5D0E0)' },
+        ];
+
+        function renderDoctors(filter) {
+            const grid = document.getElementById('doctors-grid'); if (!grid) return;
+            const filtered = filter === 'all' ? doctors : filter === 'today' ? doctors.filter(d => d.avail.includes('Today')) : doctors.filter(d => d.tags.some(t => t.toLowerCase().includes(filter)) || d.spec.toLowerCase().includes(filter));
+            grid.innerHTML = filtered.map(d => `<div class="doc-card"><div class="doc-top"><div class="doc-av" style="background:${d.bg}">${d.emoji}</div><div><div class="doc-name">${d.name}</div><div class="doc-spec">${d.spec}</div><div class="doc-rating"><span class="stars">★</span> ${d.rating} (${d.rev} reviews)</div></div></div><div class="doc-tags">${d.tags.map(t => `<span class="doc-tag">${t}</span>`).join('')}</div><div class="doc-avail"><div class="avail-dot"></div>${d.avail}</div><div class="doc-actions"><button class="btn btn-primary btn-sm" onclick="bookDoc('${d.name}')">Book Session</button><button class="btn btn-ghost btn-sm" onclick="showToast('Opening profile for ${d.name} 👤')">View Profile</button></div></div>`).join('');
+        }
+
+        function bookDoc(name) {
+            showToast(`Booking session with ${name}... 📅`);
+            setTimeout(() => showToast(`Session request sent! ${name} will confirm shortly ✅`), 1500);
+        }
+
+        function filterDoctors(filter, btn) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderDoctors(filter);
+        }
+
+        // ── PROFILE ──
+        function updateProfile() {
+            const levelNames = ['Seedling 🌱', 'Sprout 🌿', 'Blossom 🌸', 'Sunflower 🌻', 'Sage 🌳', 'Guardian 🌟'];
+            const name = levelNames[Math.min(state.level - 1, levelNames.length - 1)];
+            const els = {
+                'profile-pts': state.points, 'profile-streak': state.streak,
+                'profile-level-num': state.level, 'profile-level-name': name,
+                'profile-xp': `${state.xp} / ${state.xpMax} XP`,
+                'profile-streak-2': state.streak, 'streak-display': state.streak
+            };
+            Object.entries(els).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.textContent = val; });
+            const lb = document.getElementById('level-bar'); if (lb) lb.style.width = `${state.xp / state.xpMax * 100}%`;
+            const sd = document.getElementById('streak-dots');
+            if (sd) { sd.innerHTML = Array.from({ length: Math.max(state.streak, 7) }, (_, i) => `<div class="sdot" style="background:${i < state.streak ? 'var(--coral)' : 'rgba(124,111,196,0.15)'}"></div>`).join(''); }
+            updatePointsDisplay();
+        }
+
+        // ── NAV SCROLL ──
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // ── INIT ──
+        document.addEventListener('DOMContentLoaded', () => {
+            spawnParticles();
+
+            // ── AUTO-LOGIN: check if user already logged in today ──
+            const savedUser = loadSession();
+            if (savedUser) {
+                applyUser(savedUser);
+                // Skip login page, go straight to home
+                showPage('home');
+            }
+            // If no saved session, login-page is already shown by default (auth-page active)
+
+            document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+                a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page) });
+            });
+            document.getElementById('hamburger')?.addEventListener('click', () => {
+                document.getElementById('nav-links')?.classList.toggle('open');
+            });
+
+            const inp = document.getElementById('chat-input');
+            document.getElementById('chat-send')?.addEventListener('click', () => sendMessage(inp.value));
+            inp?.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(inp.value) } });
+
+            document.querySelectorAll('.cat-tab').forEach(b => b.addEventListener('click', () => filterTasks(b.dataset.cat)));
+
+            // Login on Enter key
+            document.getElementById('login-pass')?.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin() });
+            document.getElementById('signup-pass')?.addEventListener('keydown', e => { if (e.key === 'Enter') doSignup() });
+
+            renderTasks('all');
+            renderDoctors('all');
+            updateProfile();
+            updatePointsDisplay();
+
+            setTimeout(() => {
+                const pool = ["Hello 💜 I'm so glad you're here. This is a safe space — no judgment, just care. How are you feeling today?", "Hi there 🌸 It takes courage to reach out. What's on your mind?", "Welcome 🌿 I'm here to listen. Take your time."];
+                renderMessage('ai', pool[Math.floor(Math.random() * pool.length)]);
+                updateQuickReplies('general');
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
